@@ -2,6 +2,8 @@
 
 This is a Streamlit-based web application that allows users to upload PDF documents, generate AI-powered summaries, and ask questions about the document content. The system uses OpenAI's API for text processing and maintains user sessions with document history stored in a PostgreSQL database.
 
+![image alt](https://github.com/UMANGMATHUR001/askmypdf/blob/3510ca3b10e3bde20d2d7a40e616a77185498126/botpic.png)
+
 # User Preferences Preferred 
 communication style: Simple, everyday language. UI Preferences: Clean interface with dark/light mode support, professional branding with "IntelliDoc AI"
 
