@@ -1,129 +1,54 @@
-# AI PDF Summarizer & Q&A System Overview
-
-This is a Streamlit-based web application that allows users to upload PDF documents, generate AI-powered summaries, and ask questions about the document content. The system uses OpenAI's API for text processing and maintains user sessions with document history stored in a PostgreSQL database.
 
 ![image alt](https://github.com/UMANGMATHUR001/askmypdf/blob/3510ca3b10e3bde20d2d7a40e616a77185498126/botpic.png)
 
-# User Preferences Preferred 
-communication style: Simple, everyday language. UI Preferences: Clean interface with dark/light mode support, professional branding with "IntelliDoc AI"
 
-# System Architecture
+📄 AskMyPDF – AI PDF Summarizer & Q&A Chatbot 🤖
 
-The application follows a modular architecture with clear separation of concerns:
+AskMyPDF is an AI-powered web application that allows users to upload PDF documents, generate clear summaries, and ask questions directly from the file content.
+Instead of reading page by page, users can quickly understand key points and get instant answers using Google Gemini AI ⚡
 
-* Frontend: Streamlit web interface providing file upload, summary generation, and Q&A functionality
+✨ What AskMyPDF Can Do
 
-* Backend: Python modules handling authentication, database operations, PDF processing, and AI integration
+📤 Upload a PDF and instantly extract its text
 
-* Database: PostgreSQL for persistent storage of users, documents, and Q&A interactions
+📝 Generate short, medium, or detailed summaries
 
-* AI Service: OpenAI API integration for text summarization and question answering
+❓ Ask questions from the document and receive accurate AI answers
 
-* File Processing: PyMuPDF for PDF text extraction and validation
+🎨 Smooth, clean, and beginner-friendly interface
 
-# Key Components
+🌙 Dark and Light mode support for better viewing comfort
 
- Core Modules-
+🗂 Session-based history to revisit previous documents and questions
 
-* app.py - Main Streamlit application entry point and UI orchestration
+⚠️ Important Note
 
-* navbar.py - Professional navigation bar with branding, dark mode, and user authentication features
+Currently, large-size PDFs are not supported.
+AskMyPDF works best with small to medium-sized documents to ensure fast and accurate responses 🚀
 
-* auth.py - Session-based authentication system with temporary user IDs
+🛠 Technology Used
 
-* database.py - PostgreSQL database operations using SQLAlchemy raw SQL
+Streamlit – Interactive and lightweight web interface
 
-* models.py - SQLAlchemy ORM models for User, Document, and QAInteraction entities
+Python – Core backend logic and processing
 
-* gemini_service.py - Google Gemini AI integration for summarization and Q&A with intelligent chunking
+Google Gemini AI – Smart summarization and Q&A engine 🧠
 
-* pdf_processor.py - PDF validation and text extraction using PyMuPDF
+PostgreSQL – Secure storage of document history and interactions
 
-* utils.py - Utility functions for file formatting and text processing
+PyMuPDF – Reliable PDF text extraction and validation
 
-* performance_optimizer.py - System performance monitoring and optimization
+🌟 Why AskMyPDF?
 
-# Data Models
+⏳ Saves hours of manual reading
 
-* Users: Stores user sessions with unique user IDs and timestamps
+👍 Simple and intuitive design — no technical knowledge required
 
-* Documents: Stores uploaded PDF metadata, extracted content, and generated summaries
+⚡ Fast AI-powered insights from any PDF
 
-* QA Interactions: Records questions asked and AI-generated answers for each document
+🎓 Ideal for students, researchers, and professionals
 
-# Data Flow
+🧩 Built with a modular and scalable architecture
 
-* Authentication: Users are automatically authenticated with temporary session-based user IDs
-
-* Document Upload: PDFs are validated, text is extracted using PyMuPDF, and content is stored in PostgreSQL
-
-* Intelligent Chunking: Large documents are split into 1000-1500 word chunks for efficient processing
-
-* Summarization: Document chunks are sent to Google Gemini AI with configurable length parameters (short/medium/long)
-
-* Q&A Processing: User questions are processed against document content using Google Gemini AI with smart section searching
-
-* History Tracking: All interactions are stored in the database and can be retrieved per user session
-
-# External Dependencies
-
- Required Services -
-
-* Google Gemini AI: Free cloud AI service for text summarization and question answering (requires GEMINI_API_KEY)
-
-# Python Libraries
-
-* streamlit: Web application framework
-
-* sqlalchemy: Database ORM and raw SQL operations
-
-* PyMuPDF (fitz): PDF text extraction and validation
-
-* google-genai: Google Gemini API client for cloud AI inference
-
-* requests: HTTP client for API communications
-
-# Database
-
-* PostgreSQL: Primary data storage (configurable via DATABASE_URL or individual PG* environment variables)
-
-
-# Environment Variables Required
-
-* DATABASE_URL: Complete PostgreSQL connection string, OR individual components:
-
-  PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD
-
-# Service Requirements
-
-* Google Gemini API: Free tier provides 15 requests per minute, sufficient for personal use
-
-# Authentication Strategy
-
-* Currently uses temporary session-based authentication suitable for demo purposes
-
-* Architecture supports future integration with Replit Auth or other authentication providers
-
-* User sessions are maintained via Streamlit session state
-
-# Database Initialization
-
-Automatic table creation on startup using raw SQL DDL statements
-
-Support for both complete DATABASE_URL and component-based PostgreSQL configuration
-
-Fallback handling for missing database configuration
-
-# Key Architectural Decisions
-
-* Session-based Authentication: Chosen for simplicity in demo environment, easily replaceable with proper auth systems
-
-* Raw SQL + ORM Hybrid: Uses SQLAlchemy raw SQL for table creation and ORM models for data structure definition
-
-* Google Gemini Integration: Free cloud AI service with intelligent text chunking for optimal performance
-
-* PyMuPDF for PDF Processing: Reliable text extraction with built-in validation capabilities
-
-* Streamlit for UI: Rapid development framework suitable for data science applications
-
-The system is structured to be easily extensible while maintaining clear separation between data processing, AI services, and user interface components.
+AskMyPDF transforms static PDF files into interactive knowledge.
+📄➡️💬 Turning documents into conversations.
